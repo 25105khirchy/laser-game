@@ -66,8 +66,10 @@ func _ready() -> void:
 	cs.position.y = C.BEAM_HEIGHT
 	add_child(cs)
 	var model_name := "enemy_shooter" if shooter else ("enemy_weak" if slow_on_hit > 0.0 else "enemy")
+	# Mini-monstre Blender (origine au sol, regarde -Z) ; sphère néon en secours
 	_model = AssetLib.model(model_name, AssetLib.sphere(0.45, 8), color, 2.2)
-	_model.position.y = C.BEAM_HEIGHT
+	if _model is MeshInstance3D:
+		_model.position.y = C.BEAM_HEIGHT
 	add_child(_model)
 	_repath_t = randf() * REPATH
 
@@ -114,7 +116,12 @@ func _physics_process(delta: float) -> void:
 		if slow_on_hit > 0.0:
 			GameState.apply_slow(slow_on_hit)
 
-	_model.rotate_y(delta * 3.0)
+	# Se tourne vers sa direction de marche + dandinement
+	if velocity.length_squared() > 0.01:
+		rotation.y = lerp_angle(rotation.y, atan2(-velocity.x, -velocity.z), 1.0 - exp(-10.0 * delta))
+		var t := Time.get_ticks_msec() * 0.012
+		_model.rotation.z = sin(t) * 0.12
+		_model.position.y = absf(sin(t)) * 0.06
 	_update_flash(delta)
 
 
