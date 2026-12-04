@@ -23,6 +23,7 @@ var _solid_timer := 0.0
 var _hit_solid_this_press := false
 var _blink_t := 0.0
 var _last_hp := C.PLAYER_MAX_HP
+var _anim: AnimationPlayer = null   # animations du modèle Blender (Idle, Run, Interact…)
 
 
 func _ready() -> void:
@@ -46,6 +47,21 @@ func _ready() -> void:
 		visor.position = Vector3(0, 0.45, -RADIUS)
 		_model.add_child(visor)
 	add_child(_model)
+	_setup_animations()
+	if not (_model is MeshInstance3D):
+		# Halo néon au sol : le personnage reste repérable vu d'en haut dans les salles sombres.
+		var halo := MeshInstance3D.new()
+		var ring := TorusMesh.new()
+		ring.inner_radius = 0.46
+		ring.outer_radius = 0.56
+		ring.rings = 32
+		ring.ring_segments = 6
+		halo.mesh = ring
+		halo.scale = Vector3(1.0, 0.15, 1.0)
+		halo.position.y = 0.03
+		halo.material_override = AssetLib.neon_material(C.NEON_GREEN, 3.0, true)
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(halo)
 
 	for i in 3:
 		var pivot := Node3D.new()
@@ -81,6 +97,7 @@ func _physics_process(delta: float) -> void:
 		if _was_firing:
 			AudioManager.set_laser(false)
 		_was_firing = false
+		_play("Idle")
 		return
 
 	var input := PlayerInput.get_move()
@@ -290,7 +307,39 @@ func _on_power_pressed(p: int) -> void:
 
 # ------------------------------------------------------------------ Visuel
 
+## Les cycles (repos, marche, course) bouclent ; les autres se jouent une fois.
+func _setup_animations() -> void:
+	var found := _model.find_children("*", "AnimationPlayer", true, false)
+	if found.is_empty():
+		return
+	_anim = found[0]
+	for name in ["Idle", "Walk", "Run"]:
+		if _anim.has_animation(name):
+			_anim.get_animation(name).loop_mode = Animation.LOOP_LINEAR
+	_play("Idle")
+
+
+func _play(anim_name: String, blend := 0.15) -> void:
+	if _anim and _anim.has_animation(anim_name) and _anim.current_animation != anim_name:
+		_anim.play(anim_name, blend)
+
+
+func _update_animation() -> void:
+	if _anim == null:
+		return
+	if _was_firing:
+		_play("Interact", 0.1)   # bras tendu : vise avec le laser
+		# Tir prolongé : on reste sur la partie « bras tendu » (0,4 s → 1,25 s).
+		if _anim.current_animation == "Interact" and _anim.current_animation_position > 1.25:
+			_anim.seek(0.42)
+	elif velocity.length_squared() > 0.25:
+		_play("Run")
+	else:
+		_play("Idle")
+
+
 func _update_visuals(delta: float) -> void:
+	_update_animation()
 	if not _was_firing:
 		rotation.y = lerp_angle(rotation.y, atan2(-facing.x, -facing.z), 1.0 - exp(-14.0 * delta))
 	if _blink_t > 0.0:

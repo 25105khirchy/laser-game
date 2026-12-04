@@ -1,4 +1,4 @@
-class_name VirtualJoystick
+class_name NeonJoystick
 extends Control
 ## Joystick virtuel dynamique : il apparaît là où le pouce touche (moitié gauche),
 ## multi-touch (suivi par index de doigt), zone morte, sortie normalisée -> PlayerInput.
@@ -40,7 +40,7 @@ func _input(event: InputEvent) -> void:
 			_update(local)
 			get_viewport().set_input_as_handled()
 		elif not event.pressed and event.index == _touch:
-			_release()
+			release()
 	elif event is InputEventScreenDrag and event.index == _touch:
 		_update(event.position - global_position)
 		get_viewport().set_input_as_handled()
@@ -57,7 +57,7 @@ func _update(local: Vector2) -> void:
 	queue_redraw()
 
 
-func _release() -> void:
+func release() -> void:
 	_touch = -1
 	value = Vector2.ZERO
 	PlayerInput.touch_move = Vector2.ZERO
@@ -68,7 +68,7 @@ func _release() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
-		_release()
+		release()
 
 
 func _draw() -> void:

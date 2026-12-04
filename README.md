@@ -3,6 +3,19 @@
 لعبة متاهة **2.5D** للهواتف (Android / iOS): سباق مستمر ضد الوقت، أبواب مجهولة المحتوى، أربعة أنماط غرف، ولوحة ترتيب سحابية.
 المحرك **Godot 4.4+ (GDScript)** مع واجهة العرض **Mobile**، والأصول من **Blender** بصيغة glTF 2.0 (`.glb`)، والخلفية السحابية **Supabase** (REST/PostgREST).
 
+
+## Pour le jury (FR)
+
+**Dédale emagresal of ze night** · thème du défi national : *le Musée des réussites de l'Humanité (2006-2046)*.
+Le dédale est le musée de 2046 : le carrefour est le **Hall du musée**, les quatre salles sont ses **ailes** (Technologie, Santé, Espace, Énergie) et chaque porte franchie fait **retrouver une réussite** de l'Humanité (22 au total, de 2007 à 2046), comptée sur l'écran de fin.
+
+- **Portes surprises** : effets cachés et changeants (commandes inversées, points inversés, téléportation, tirs différents, sons surprenants, gel…), **combos** déclenchés par une séquence de portes.
+- **Raccourcis** : murs destructibles au laser (tirer sur un mur solide coûte du temps), bombes.
+- **Contre la montre**, bots qui se déplacent et tirent, 4 types de salles, 8 énigmes.
+- **Classements** par score, portes franchies, tirs, clics et temps (serveur Supabase prêt dans `backend/`, classement local hors ligne).
+- **Personnage** : Livay, modélisé et animé dans Blender (repos, course, bras tendu pendant le tir), avec un halo néon pour rester visible.
+- **Son** : musique maure et effets générés, libres de droits. Jouable au clavier ou au tactile.
+
 ---
 
 ## 1. التشغيل السريع
