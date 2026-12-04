@@ -52,10 +52,11 @@ const JACKPOT_POINTS := 50
 const MIRROR_POINTS := 20
 
 const ROOM_NAMES := {
-	RoomType.PUZZLE: "Labyrinthe-énigme",
-	RoomType.ENEMIES: "Salle des ennemis",
-	RoomType.SHIFTING: "Labyrinthe mouvant",
-	RoomType.BADGES: "Salle des badges",
+	# Les quatre ailes du Musée de l'Humanité 2046 (thème du défi national).
+	RoomType.PUZZLE: "Technologie · énigmes",
+	RoomType.ENEMIES: "Santé · virus",
+	RoomType.SHIFTING: "Espace · mouvant",
+	RoomType.BADGES: "Énergie · badges",
 }
 
 # --- Identité visuelle (nuit / laser, inspirée du vert-or-rouge national) ---

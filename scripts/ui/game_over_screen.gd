@@ -36,8 +36,8 @@ func _ready() -> void:
 func show_result(reason: String, summary: Dictionary) -> void:
 	var titles := {"time": "TEMPS ÉCOULÉ", "hp": "K.O.", "quit": "ABANDON"}
 	_title.text = titles.get(reason, "FIN")
-	_stats.text = "Score : %d\nPortes franchies : %d\nSalles terminées : %d\nTirs : %d · Clics : %d\nCombos secrets : %d / %d\nSurvie : %.0f s" % [
-		summary.score, summary.doors, summary.rooms, summary.shots, summary.clicks,
-		summary.combos, C.COMBOS.size(), summary.survival_time]
+	_stats.text = "Score : %d\nPortes franchies : %d\nSalles terminées : %d\nRéussites retrouvées : %d / %d\nTirs : %d · Clics : %d\nCombos secrets : %d / %d\nSurvie : %.0f s" % [
+		summary.score, summary.doors, summary.rooms, MuseumTheme.found.size(), MuseumTheme.ACHIEVEMENTS.size(),
+		summary.shots, summary.clicks, summary.combos, C.COMBOS.size(), summary.survival_time]
 	_cloud.text = "Envoi du score..."
 	show()

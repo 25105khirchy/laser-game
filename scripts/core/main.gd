@@ -106,6 +106,7 @@ func _start_run(pseudo: String) -> void:
 	hud.show()
 	hud.reset_controls()
 	GameState.start_run(pseudo)
+	MuseumTheme.reset()
 	_go_crossroads()
 
 
@@ -147,7 +148,7 @@ func _go_crossroads() -> void:
 	camera_rig.focus = cr.camera_focus()
 	camera_rig.set_profile(cr.camera_profile())
 	camera_rig.snap()
-	hud.set_room_name("Carrefour")
+	hud.set_room_name(MuseumTheme.HALL)
 	hud.set_hint("")
 	hud.minimap.set_source(cr)
 	hud.set_shift_countdown(-1.0)
@@ -187,7 +188,7 @@ func _load_room(room_type: int) -> void:
 	camera_rig.focus = null
 	camera_rig.set_profile(room.camera_profile())
 	camera_rig.snap()
-	hud.set_room_name(C.ROOM_NAMES[room_type])
+	hud.set_room_name("Aile " + C.ROOM_NAMES[room_type])
 	hud.set_hint(room.hint)
 	room.hint_changed.connect(hud.set_hint)
 
@@ -196,6 +197,12 @@ func _load_room(room_type: int) -> void:
 	# et l'historique des portes alimente la détection des combos.
 	GameState.enter_door(_pending_symbol)
 	_pending_symbol = C.DoorSymbol.NONE
+	# Thème national : la porte fait retrouver une réussite de l'Humanité (après l'effet de la porte).
+	var memory := MuseumTheme.discover(rng)
+	if memory != "":
+		get_tree().create_timer(1.2).timeout.connect(func():
+			if GameState.running:
+				GameState.notify.emit("Souvenir retrouvé : " + memory, C.NEON_CYAN))
 
 
 func _on_room_completed(room: RoomBase) -> void:

@@ -6,7 +6,7 @@ signal bomb_pressed
 signal ability_pressed
 signal power_pressed(power: int)   # GameConfig.Power
 
-var touch_move := Vector2.ZERO     # écrit par VirtualJoystick
+var touch_move := Vector2.ZERO     # écrit par NeonJoystick
 var touch_fire := false            # écrit par le bouton FEU
 
 

@@ -15,7 +15,8 @@ func _ready() -> void:
 	var vb := UiTheme.screen(self, 600)
 	vb.add_child(UiTheme.label("NEON MAZE", 72, GameConfig.NEON_GREEN))
 	vb.add_child(UiTheme.label("La Nuit de l'Info 2026", 20, GameConfig.NEON_GOLD))
-	vb.add_child(UiTheme.label("Contre la montre", 26, GameConfig.NEON_CYAN))
+	vb.add_child(UiTheme.label("Le dédale du Musée de l'Humanité · 2046", 26, GameConfig.NEON_CYAN))
+	vb.add_child(UiTheme.label("Retrouve les réussites de l'Humanité avant la fin du temps", 18, Color(1, 1, 1, 0.7)))
 
 	_pseudo = LineEdit.new()
 	_pseudo.placeholder_text = "Pseudo"

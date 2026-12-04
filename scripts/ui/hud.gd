@@ -14,7 +14,7 @@ const ABILITY_LABELS := {
 	C.Ability.POWER: "PWR",
 }
 
-var joystick: VirtualJoystick
+var joystick: NeonJoystick
 var fire_btn: TouchButton
 var bomb_btn: TouchButton
 var star_btn: TouchButton
@@ -117,7 +117,7 @@ func _ready() -> void:
 	root.add_child(_notify_label)
 
 	# --- Commandes tactiles ---
-	joystick = VirtualJoystick.new()
+	joystick = NeonJoystick.new()
 	root.add_child(joystick)
 
 	fire_btn = _make_button(root, "FEU", C.NEON_RED, 95.0, Vector2(-150, -150))
@@ -200,7 +200,7 @@ func _make_button(root: Control, text: String, color: Color, r: float, from_bott
 
 ## Évite un tir "bloqué" si un doigt a été relâché pendant une pause.
 func reset_controls() -> void:
-	joystick._release()
+	joystick.release()
 	for b in [fire_btn, bomb_btn, star_btn] + power_btns.values():
 		b._touch = -1
 		b.held = false
