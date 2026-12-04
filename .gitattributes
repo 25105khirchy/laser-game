@@ -1,0 +1,6 @@
+# Fins de ligne normalisées (LF) — recommandé par Godot
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.glb binary
+*.wav binary

@@ -1,0 +1,9 @@
+# Cache / imports Godot (régénérés automatiquement)
+.godot/
+/android/
+export/
+# APK / builds
+build/
+*.apk
+*.aab
+*.tmp
